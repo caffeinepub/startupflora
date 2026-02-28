@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* StartupFlora Brand Palette — OKLCH */
+    /* Primary: Deep Forest Green #1A5C2A → oklch(0.38 0.12 148) */
+    --brand-green: 0.38 0.12 148;
+    /* Accent: Lime Yellow #A8D600 → oklch(0.82 0.19 120) */
+    --brand-lime: 0.82 0.19 120;
+    /* Dark Green #0F3D1A → oklch(0.26 0.08 148) */
+    --brand-dark: 0.26 0.08 148;
+    /* Light Green #F0F7F1 → oklch(0.97 0.02 148) */
+    --brand-light: 0.97 0.02 148;
+    /* Card bg #F5F5F5 → oklch(0.965 0 0) */
+    --brand-card: 0.965 0 0;
+
+    --background: 1 0 0;
+    --foreground: 0.12 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0 0;
+    --primary: 0.38 0.12 148;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.97 0.02 148;
+    --secondary-foreground: 0.38 0.12 148;
+    --muted: 0.965 0 0;
+    --muted-foreground: 0.45 0 0;
+    --accent: 0.82 0.19 120;
+    --accent-foreground: 0.2 0.06 148;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.38 0.12 148;
+    --chart-1: 0.38 0.12 148;
+    --chart-2: 0.82 0.19 120;
+    --chart-3: 0.6 0.15 148;
+    --chart-4: 0.7 0.1 148;
+    --chart-5: 0.26 0.08 148;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.38 0.12 148;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.97 0.02 148;
+    --sidebar-accent-foreground: 0.38 0.12 148;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.38 0.12 148;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+  }
+}
+
+/* ─── Marquee Animation ──────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0%); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-track-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.marquee-track-fast:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Botanical Float Animations ─────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-12px) rotate(3deg); }
+}
+
+.botanical   { animation: float 6s ease-in-out infinite; will-change: transform; }
+.botanical-2 { animation: float 7s ease-in-out infinite; animation-delay: 1.5s; will-change: transform; }
+.botanical-3 { animation: float 6.5s ease-in-out infinite; animation-delay: 3s; will-change: transform; }
+.botanical-4 { animation: float 8s ease-in-out infinite; animation-delay: 4.5s; will-change: transform; }
+
+/* ─── Blink Animation ────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* ─── Fade In Up Animation ───────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* ─── Book Float Animation ───────────────────────────────── */
+@keyframes floatBook {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+.animate-float-book {
+  animation: floatBook 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ─── Scroll-reveal base class ───────────────────────────── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
